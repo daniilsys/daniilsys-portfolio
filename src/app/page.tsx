@@ -5,6 +5,7 @@ import { useI18n } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n";
 import { useGitHubStats, useCrateStats } from "@/lib/stats";
 import Link from "next/link";
+import Image from "next/image";
 import BuildIntro from "@/components/BuildIntro";
 import { track, trackScroll } from "@/lib/analytics";
 
@@ -1104,6 +1105,34 @@ export default function Home() {
               <p data-intro="about-free" className="w-fit mt-6 text-xs tracking-[0.15em] uppercase text-accent">
                 {t("freelance")}
               </p>
+              <div data-intro="about-photo" className="mt-6 border-t border-border pt-4 grid grid-cols-[100px_1fr] gap-4 items-center">
+                <span className="text-[10px] tracking-[0.15em] uppercase text-fg-muted/50">
+                  {t("award")}
+                </span>
+                <div className="group flex items-center gap-4">
+                  <div className="relative w-28 shrink-0 overflow-hidden border border-border sm:w-36">
+                    <Image
+                      src="/assets/rhinetech-ctf-winners.jpg"
+                      alt={t("winnerPhotoAlt")}
+                      width={1206}
+                      height={795}
+                      sizes="144px"
+                      className="h-auto w-full grayscale-[40%] transition duration-500 group-hover:grayscale-0"
+                    />
+                    <span className="absolute left-1 top-1 h-2 w-2 border-l border-t border-accent" aria-hidden="true" />
+                    <span className="absolute right-1 bottom-1 h-2 w-2 border-r border-b border-accent" aria-hidden="true" />
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <span className="text-sm text-fg">RhineTech CTF</span>
+                    <span className="text-[10px] tracking-[0.1em] uppercase text-fg-muted/60">
+                      {t("winnerPlace")}
+                    </span>
+                    <span className="w-fit text-[10px] tracking-[0.1em] uppercase text-accent/70 border border-accent/30 px-2 py-0.5">
+                      {t("winnerPrize")}
+                    </span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>

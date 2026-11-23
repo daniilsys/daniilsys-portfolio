@@ -651,6 +651,7 @@ export default function BuildIntro({
         async (at) => {
           await at(2400);
           await popAt("rustc", "about-free", 700, "fade");
+          await popAt("rustc", "about-photo", 700, "fade");
         },
       );
 

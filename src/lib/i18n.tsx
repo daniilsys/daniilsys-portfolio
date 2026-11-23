@@ -13,6 +13,9 @@ export type Locale = "en" | "fr";
 const translations = {
   en: {
     winner: "Winner",
+    winnerPhotoAlt: "My team holding the first prize trophy at the RhineTech CTF in Mulhouse",
+    winnerPlace: "1st place · Mulhouse",
+    award: "Award",
     winnerPrize: "€1500 cash prize",
     tagline: "I build fast software that doesn't break.",
     cta: "See my work",
@@ -78,6 +81,9 @@ const translations = {
   },
   fr: {
     winner: "Vainqueur",
+    winnerPhotoAlt: "Mon équipe avec le trophée du premier prix au RhineTech CTF à Mulhouse",
+    winnerPlace: "1ère place · Mulhouse",
+    award: "Palmarès",
     winnerPrize: "1500 € de cashprize",
     tagline: "Je fais du logiciel rapide et fiable.",
     cta: "Voir mes projets",
