@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useI18n } from "@/lib/i18n";
-import type { Locale } from "@/lib/i18n";
-import Link from "next/link";
+import CaseStudyShell from "./CaseStudyShell";
 
 /* ═══════════════════════════════════════════
    CASE STUDY TRANSLATIONS
@@ -11,7 +10,6 @@ import Link from "next/link";
 
 const copy = {
   en: {
-    back: "Back",
     tagline: "Cross-platform CLI tool that finds and removes leftover files from uninstalled apps.",
     problem: "The Problem",
     problemText:
@@ -37,7 +35,6 @@ const copy = {
     viewOnGithub: "View on GitHub",
   },
   fr: {
-    back: "Retour",
     tagline:
       "Outil CLI cross-platform pour trouver et supprimer les fichiers résiduels d'apps désinstallées.",
     problem: "Le Problème",
@@ -518,58 +515,11 @@ function Terminal() {
    ═══════════════════════════════════════════ */
 
 export default function CleanappCaseStudy() {
-  const { locale, toggle } = useI18n();
+  const { locale } = useI18n();
   const t = (key: CopyKey) => copy[locale][key];
-  const sectionsRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    document.documentElement.style.scrollBehavior = "auto";
-    window.scrollTo(0, 0);
-    document.documentElement.style.scrollBehavior = "";
-  }, []);
-
-  useEffect(() => {
-    if (!sectionsRef.current) return;
-    const sections = sectionsRef.current.querySelectorAll(".section-reveal");
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            (entry.target as HTMLElement).classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 },
-    );
-
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
-  }, []);
 
   return (
-    <div ref={sectionsRef}>
-      {/* ── Nav ── */}
-      <nav className="fixed top-0 left-0 right-0 z-50 px-6 md:px-16 lg:px-24 py-6 flex items-center justify-between">
-        <Link
-          href="/#projects"
-          className="text-xs tracking-[0.2em] uppercase text-fg-muted hover:text-accent transition-colors duration-150 flex items-center gap-2"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-4 h-4">
-            <path d="M19 12H5M12 19l-7-7 7-7" />
-          </svg>
-          {t("back")}
-        </Link>
-        <button
-          onClick={toggle}
-          className="text-xs tracking-[0.15em] uppercase border border-border px-3 py-1.5 text-fg-muted hover:text-accent hover:border-accent transition-colors duration-150 cursor-pointer"
-        >
-          {locale === "en" ? "FR" : "EN"}
-        </button>
-      </nav>
-
-      <main className="min-h-screen pt-32 pb-24 px-6 md:px-16 lg:px-24">
+    <CaseStudyShell>
         {/* ── Hero ── */}
         <div className="max-w-[1100px] mb-20">
           <div className="flex items-center gap-3 mb-4">
@@ -668,7 +618,6 @@ export default function CleanappCaseStudy() {
             </section>
           </div>
         </div>
-      </main>
-    </div>
+    </CaseStudyShell>
   );
 }
