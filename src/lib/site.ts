@@ -9,7 +9,7 @@ export const SITE_UPDATED = "2026-11-29";
 export const LINKS = {
   github: "https://github.com/daniilsys",
   linkedin: "https://www.linkedin.com/in/daniil-issaev-0aa3123b0",
-  email: "daniiliss@proton.me",
+  email: "daniil.issaev@epitech.eu",
   discord: "https://discord.com/users/1153408586026856468",
   source: "https://github.com/daniilsys/daniilsys-portfolio",
 } as const;
