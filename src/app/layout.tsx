@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
 import { I18nProvider } from "@/lib/i18n";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const geistMono = Geist_Mono({
@@ -15,31 +16,35 @@ const inter = Inter({
   display: "swap",
 });
 
-const url = "https://daniilsys.dev";
-
 export const metadata: Metadata = {
-  title: "daniil — systems developer",
-  description:
-    "Systems & backend developer. Rust, C, TypeScript, low-level tooling. Open to freelance.",
-  metadataBase: new URL(url),
+  title: { default: SITE_TITLE.en, template: `%s | ${SITE_NAME}` },
+  description: SITE_DESCRIPTION.en,
+  metadataBase: new URL(SITE_URL),
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
   openGraph: {
-    title: "daniil — systems developer",
-    description:
-      "Systems & backend developer. Rust, C, low-level tooling. Open to freelance.",
-    url,
-    siteName: "daniil",
+    title: SITE_TITLE.en,
+    description: SITE_DESCRIPTION.en,
+    url: SITE_URL,
+    siteName: SITE_NAME,
     locale: "en_US",
-    type: "website",
+    alternateLocale: ["fr_FR"],
+    type: "profile",
+    firstName: "Daniil",
+    lastName: "Issaev",
+    username: "daniilsys",
   },
   twitter: {
     card: "summary",
-    title: "daniil — systems developer",
-    description:
-      "Systems & backend developer. Rust, C, low-level tooling. Open to freelance.",
+    title: SITE_TITLE.en,
+    description: SITE_DESCRIPTION.en,
   },
 };
+
+// Runs before first paint: flags JS (scroll reveals only hide content when JS
+// can show it again) and applies the saved language to <html lang>.
+const BOOT_SCRIPT = `try{var d=document.documentElement;d.classList.add("js");var l=localStorage.getItem("locale");if(l!=="en"&&l!=="fr")l=(navigator.language||"").slice(0,2)==="fr"?"fr":"en";d.lang=l}catch(e){}`;
 
 export default function RootLayout({
   children,
@@ -54,13 +59,7 @@ export default function RootLayout({
     >
       <head>
         <meta name="theme-color" content="#0a0a0a" />
-        {/* Home only, once per session: decide before first paint whether the build intro plays.
-            ?intro=0 disables it, ?intro=1 forces it. Failsafe if the app never mounts. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{var q=location.search,d=document.documentElement;if(location.pathname==="/"&&q.indexOf("intro=0")<0&&(q.indexOf("intro=1")>=0||(!navigator.webdriver&&sessionStorage.getItem("introSeen")!=="1"))&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("intro-running");setTimeout(function(){if(!window.__introStarted)d.classList.remove("intro-running")},5000)}}catch(e){}`,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
       </head>
       <body className="font-[family-name:var(--font-mono)] bg-bg text-fg">
         <a

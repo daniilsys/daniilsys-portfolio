@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { useI18n } from "@/lib/i18n";
-import type { Locale } from "@/lib/i18n";
-import { useGitHubStats, useCrateStats } from "@/lib/stats";
-import Link from "next/link";
+import type { ProjectStats } from "@/lib/stats";
+import CaseStudyShell, { LiveStats } from "./CaseStudyShell";
 
 /* ═══════════════════════════════════════════
    CASE STUDY TRANSLATIONS
@@ -12,7 +10,6 @@ import Link from "next/link";
 
 const copy = {
   en: {
-    back: "Back",
     tagline:
       "Async Rust library for Discord selfbot automation. Type-safe, event-driven, built on tokio.",
     problem: "The Problem",
@@ -44,7 +41,6 @@ const copy = {
     viewOnCrates: "crates.io",
   },
   fr: {
-    back: "Retour",
     tagline:
       "Bibliothèque Rust asynchrone pour l'automatisation de selfbots Discord. Type-safe, event-driven, construite sur tokio.",
     problem: "Le Problème",
@@ -187,38 +183,9 @@ function CodeLine({ line }: { line: string }) {
    PAGE
    ═══════════════════════════════════════════ */
 
-export default function DiselfCaseStudy() {
-  const { locale, toggle } = useI18n();
+export default function DiselfCaseStudy({ stats }: { stats: ProjectStats | null }) {
+  const { locale } = useI18n();
   const t = (key: CopyKey) => copy[locale][key];
-  const sectionsRef = useRef<HTMLDivElement>(null);
-  const gh = useGitHubStats("daniilsys/diself");
-  const crate = useCrateStats("diself");
-
-  useEffect(() => {
-    document.documentElement.style.scrollBehavior = "auto";
-    window.scrollTo(0, 0);
-    document.documentElement.style.scrollBehavior = "";
-  }, []);
-
-  useEffect(() => {
-    if (!sectionsRef.current) return;
-    const sections = sectionsRef.current.querySelectorAll(".section-reveal");
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            (entry.target as HTMLElement).classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 },
-    );
-
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
-  }, []);
 
   const features = [
     t("feat1"),
@@ -230,33 +197,7 @@ export default function DiselfCaseStudy() {
   ];
 
   return (
-    <div ref={sectionsRef}>
-      {/* ── Nav ── */}
-      <nav className="fixed top-0 left-0 right-0 z-50 px-6 md:px-16 lg:px-24 py-6 flex items-center justify-between">
-        <Link
-          href="/#projects"
-          className="text-xs tracking-[0.2em] uppercase text-fg-muted hover:text-accent transition-colors duration-150 flex items-center gap-2"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            className="w-4 h-4"
-          >
-            <path d="M19 12H5M12 19l-7-7 7-7" />
-          </svg>
-          {t("back")}
-        </Link>
-        <button
-          onClick={toggle}
-          className="text-xs tracking-[0.15em] uppercase border border-border px-3 py-1.5 text-fg-muted hover:text-accent hover:border-accent transition-colors duration-150 cursor-pointer"
-        >
-          {locale === "en" ? "FR" : "EN"}
-        </button>
-      </nav>
-
-      <main className="min-h-screen pt-32 pb-24 px-6 md:px-16 lg:px-24">
+    <CaseStudyShell>
         <div className="max-w-[800px]">
           {/* ── Hero ── */}
           <div className="mb-20">
@@ -275,35 +216,7 @@ export default function DiselfCaseStudy() {
               {t("tagline")}
             </p>
 
-            {/* Live stats */}
-            {(gh || crate) && (
-              <div className="flex items-center gap-6 mt-6">
-                {gh && (
-                  <div className="flex items-center gap-2 text-sm text-fg-muted/60">
-                    <svg viewBox="0 0 16 16" fill="currentColor" className="w-4 h-4 text-accent/60">
-                      <path d="M8 1.3l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4L2.2 5.5l4-.6z" />
-                    </svg>
-                    <span className="text-fg/70">{gh.stars}</span>
-                    <span className="text-[10px] tracking-[0.1em] uppercase">stars</span>
-                  </div>
-                )}
-                {crate && (
-                  <>
-                    <div className="flex items-center gap-2 text-sm text-fg-muted/60">
-                      <svg viewBox="0 0 16 16" fill="currentColor" className="w-4 h-4 text-accent/60">
-                        <path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 1.2L13.5 5 8 7.8 2.5 5 8 2.2zM2 5.8l5.5 3v5.4L2 11.2V5.8zm7 8.4V8.8l5-3v5.4l-5 3z" />
-                      </svg>
-                      <span className="text-fg/70">{crate.downloads}</span>
-                      <span className="text-[10px] tracking-[0.1em] uppercase">downloads</span>
-                    </div>
-                    <div className="text-sm text-fg-muted/60">
-                      <span className="text-accent/60">v</span>
-                      <span className="text-fg/70">{crate.version}</span>
-                    </div>
-                  </>
-                )}
-              </div>
-            )}
+            <LiveStats stats={stats} />
           </div>
 
           {/* ── Problem ── */}
@@ -420,7 +333,6 @@ export default function DiselfCaseStudy() {
             </div>
           </section>
         </div>
-      </main>
-    </div>
+    </CaseStudyShell>
   );
 }
