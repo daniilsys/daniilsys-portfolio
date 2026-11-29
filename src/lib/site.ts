@@ -20,13 +20,13 @@ export const CV: Record<Locale, string> = {
 };
 
 export const SITE_TITLE: Record<Locale, string> = {
-  en: "Daniil Issaev | Systems & Backend Developer",
-  fr: "Daniil Issaev | Développeur systèmes & backend",
+  en: "Daniil Issaev | Software Engineer",
+  fr: "Daniil Issaev | Software Engineer",
 };
 
 export const SITE_DESCRIPTION: Record<Locale, string> = {
-  en: "Systems & backend developer (Rust, C, TypeScript, cloud/infra), student at Epitech Mulhouse. Looking for a 6-month internship from July to December 2027, open to freelance missions.",
-  fr: "Développeur systèmes & backend (Rust, C, TypeScript, cloud/infra), étudiant à Epitech Mulhouse. Recherche un stage de 6 mois de juillet à décembre 2027, ouvert aux missions freelance.",
+  en: "Software engineer working on systems, backend & cloud (Rust, C, TypeScript), student at Epitech Mulhouse. Looking for a 6-month internship from July to December 2027, open to freelance missions.",
+  fr: "Software engineer orienté systèmes, backend & cloud (Rust, C, TypeScript), étudiant à Epitech Mulhouse. Recherche un stage de 6 mois de juillet à décembre 2027, ouvert aux missions freelance.",
 };
 
 /** Title of an inner page, matching the `title.template` of the root layout. */

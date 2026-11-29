@@ -19,8 +19,8 @@ const translations = {
     "cv.otherAria": "Download my CV in French (PDF)",
 
     // Hero
-    role: "Systems & Backend Developer",
-    roleStack: "Rust · C · TypeScript · Cloud / Infra",
+    role: "Software Engineer",
+    roleStack: "Systems, Backend & Cloud (Rust, C, TypeScript)",
     "status.internship": "Seeking a 6-month internship · Jul - Dec 2027",
     "status.sub": "Epitech Mulhouse student · open to freelance missions",
     winner: "Winner",
@@ -29,7 +29,7 @@ const translations = {
     // About
     about: "About",
     aboutText1:
-      "Systems and backend developer, first-year student in the Programme Grande École at Epitech Mulhouse. I mostly build in Rust, I'm learning C at Epitech, and I use TypeScript for services and interfaces. I like owning the whole path: low-level tooling, APIs, and the infrastructure they run on (Linux, Docker, CI/CD).",
+      "Software engineer working on systems, backend and cloud, first-year student in the Programme Grande École at Epitech Mulhouse. I mostly build in Rust, I'm learning C at Epitech, and I use TypeScript for services and interfaces. I like owning the whole path: low-level tooling, APIs, and the infrastructure they run on (Linux, Docker, CI/CD).",
     aboutText2:
       "I'm looking for a 6-month internship from July to December 2027 in systems, backend or cloud engineering. I also take on freelance missions alongside school.",
     internship: "Internship",
@@ -112,8 +112,8 @@ const translations = {
     "cv.aria": "Télécharger mon CV (français, PDF)",
     "cv.otherAria": "Télécharger mon CV en anglais (PDF)",
 
-    role: "Développeur systèmes & backend",
-    roleStack: "Rust · C · TypeScript · Cloud / Infra",
+    role: "Software Engineer",
+    roleStack: "Systèmes, backend & cloud (Rust, C, TypeScript)",
     "status.internship": "Recherche un stage de 6 mois · juil. - déc. 2027",
     "status.sub": "Étudiant à Epitech Mulhouse · ouvert aux missions freelance",
     winner: "Vainqueur",
@@ -121,7 +121,7 @@ const translations = {
 
     about: "À propos",
     aboutText1:
-      "Développeur systèmes et backend, en première année du Programme Grande École d'Epitech Mulhouse. Je développe surtout en Rust, j'apprends le C à Epitech et j'utilise TypeScript pour les services et les interfaces. J'aime maîtriser toute la chaîne : l'outillage bas niveau, les API et l'infrastructure qui les fait tourner (Linux, Docker, CI/CD).",
+      "Software engineer orienté systèmes, backend et cloud, en première année du Programme Grande École d'Epitech Mulhouse. Je développe surtout en Rust, j'apprends le C à Epitech et j'utilise TypeScript pour les services et les interfaces. J'aime maîtriser toute la chaîne : l'outillage bas niveau, les API et l'infrastructure qui les fait tourner (Linux, Docker, CI/CD).",
     aboutText2:
       "Je recherche un stage de 6 mois de juillet à décembre 2027 en développement systèmes, backend ou cloud. Je réalise aussi des missions freelance en parallèle de mes études.",
     internship: "Stage",
